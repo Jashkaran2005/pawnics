@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  
+    <title>Pawnics.</title>
+  
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/icon12..png') }}" type="image/svg+xml">
+  
+    <!-- Custom CSS link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+    <!-- Google Font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/ionicons@5.0.0/dist/css/ionicons.min.css">
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 16 16">
+        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+      <symbol xmlns="http://www.w3.org/2000/svg" id="shopping-cart" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M5 7c-.55 0-1 .45-1 1s.45 1 1 1h2.219l2.625 10.5c.222.89 1.02 1.5 1.937 1.5H23.25c.902 0 1.668-.598 1.906-1.469L27.75 10H11l.5 2h13.656l-1.906 7H11.781L9.156 8.5A1.983 1.983 0 0 0 7.22 7zm17 14c-1.645 0-3 1.355-3 3s1.355 3 3 3s3-1.355 3-3s-1.355-3-3-3zm-9 0c-1.645 0-3 1.355-3 3s1.355 3 3 3s3-1.355 3-3s-1.355-3-3-3zm0 2c.563 0 1 .438 1 1c0 .563-.438 1-1 1c-.563 0-1-.438-1-1c0-.563.438-1 1-1zm9 0c.563 0 1 .438 1 1c0 .563-.438 1-1 1c-.563 0-1-.438-1-1c0-.563.438-1 1-1z" />
+      </symbol>
+    </svg>
+
+   
+    <header id="header" class="site-header text-black" style="background-color: whitesmoke !important;   ">
+      <nav id="header-nav" class="navbar navbar-expand-lg px-3 mb-3">
+
+            <div class="offcanvas-body" >
+              <ul id="navbar" class="navbar-nav text-uppercase justify-content-end align-items-center flex-grow-1 pe-3" style="margin-top: 0% !important; padding-top: 0px;">
+                <li>
+                  <a href="{{ url_for('index1') }}" class="navbar-link" style="font-family: Cinzel, sans-serif !important; font-size: 40px;  font-weight: 500; padding-left: 10px !important;">
+                    <span>Pawnics.</span>
+                  </a>
+                </li>
+                
+                <li class="nav-item dropdown" >
+                  <a href="{{ url_for('index1') }}" class="navbar-link" data-nav-link style="padding-left: 520px !important; font-size: 18px; font-weight: 350;"  >
+                    <span  >HOME</span>
+                  </a> 
+                </li>
+                <li class="nav-item">
+                  <a href="{{ url_for('about') }}" class="navbar-link" data-nav-link style="padding-left: 30px !important; font-size: 18px; white-space: nowrap !important;  font-family: Poppins, sans-serif; font-weight: 300 ; "  >
+                    <span  >ABOUT US</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown me-4">
+                  <a href="{{ url_for('index') }}" class="navbar-link" data-nav-link style="padding-left: 30px !important; font-family: Poppins, sans-serif; font-size: 18px; font-weight: 300; padding-right: 10px;"  >
+                    <span  >ADOPTIONS</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown me-4">
+                  <a href="{{ url_for('eventss') }}"  class="navbar-link" data-nav-link style=" font-size: 18px;  font-family: Poppins, sans-serif; font-weight: 300 ;"  >
+                    <span >EVENTS</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a href="{{ url_for('donate') }}" class="navbar-link" data-nav-link style="padding-right: 300px !important; font-size: 18px; white-space: nowrap !important;  font-family: Poppins, sans-serif; font-weight: 300 ;"  >
+                    <span  >DONATIONS</span>
+                  </a>
+                </li>
+                    
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>    
+    </header>
+
+
+<!-- 
+  - #EVENT
+-->
+
+  
+<section class="section event" id="event" style="background-color: whitesmoke;">
+    
+    <div class="container">
+      <p class="section-subtitle"><br><br><br><br><br>
+         <img src="{{ url_for('static', filename='images/subtitle-img-green.png') }}" width="32" height="7" alt="Wavy line">
+        <span  style="font-size: 30px; padding-top: 30px;">Abhay Gupta + Cinnamon and Pepper, the cats</span>
+         <img src="{{ url_for('static', filename='images/subtitle-img-green.png') }}" width="32" height="7" alt="Wavy line">
+      </p>
+      
+      <ul class="event-list" style="border-color: black;">
+        <li>
+          <div class="event-card">
+
+              
+              
+
+            <div class="wrapper" >
+              <div class="card-content">
+                <p class="card-subtitle" >“Adopting a pet is quite like adding a new member to the family. A live-in relationship is always rocky until you’ve both learned each other’s lifestyle preferences and found a compromise to cohabitation. And when your pet’s lifespan is done, you cry and mourn and remember the impact it had on your life and how much it softened you over the years.”.</p>
+                <p class="card-text" style="color: black;">The adoption story: “When I was ten, I attempted to rescue a pigeon that had broken its wing and was unable to fly over the four foot walls of my terrace. I wrapped it in a blanket and tried to feed it and give it water, but it lost its will to live and died within the hour. I cried myself to sleep that night. A few years later, I found a kitten near a nearby paanwala that I christened Chicken. He was an adorable little scamp that I wanted to take home with me, but my parents convinced me that I would never be able to take care of him and that he was better off being a street cat. The weekend after that, I went to check up on Chicken to see how he was doing and I found out from the paanwala that a car ran over him killed him. I cried that entire weekend. Years later, when I graduated from junior college, my then-girlfriend found a kitten on the street. She had a dog at the time and couldn’t shelter the kitten for very long. She told me that despite her best efforts nobody wanted to adopt the kitten and she’d have to release her kitten back on the street. That day, I adopted Cinnamon, my first cat.
+                    <br><br>
+                  Cinnamon was a white kitten that fashioned herself a bit of a daredevil—she loved climbing onto chajjas. We had to call the fire department once when she climbed up a tree and we couldn’t get her down (credit to the fire department, not only did they come swiftly and promptly, they even came up with an innovative solution of getting her down when the fire engine couldn’t reach through the cramped space behind the building). I went to university and came back for my winter vacations hoping to see her again. It was then that I discovered that her daredevil days had resulted in the inevitable—she had slipped and fallen six floors where she lay dead on the tiles of my building parking lot. I was so shocked and depressed. I couldn’t adjust to the sudden emptiness in my house.
+                  <br><br>  <img style="width: 450px; height: 325px; float: right; margin-top: 40px;" src="{{ url_for('static', filename='images/9.jpg') }}" alt="Image 1 Description">
+                  A long time had passed after Cinnamon’s death by the time Pepper came into our lives. I was with my friend Harish when we found an abandoned kitten mewing and crying in fear while attempting to take shelter underneath a car. He was dirty, sick, lonely, and scared. He was a runt: too small, weak, and sickly to fend for himself. I couldn’t turn my back on him. We wrapped him in a blanket and rushed him back from Andheri to Santacruz. During the journey, he defecated on every hand except mine. It was then that I suspected that Pepper had grown attached to me. We nursed him back from the brink of death (the vet said he wouldn’t make it past a month when she first saw him) and he grew up into a healthy, dim-witted, cowardly cat. He lived for six years—he died nine months ago of acute kidney failure. Pepper bhai was a handsome cat. We used to call him a supermodel cat because he was very good looking but utterly inept at everything else— scared of heights, couldn’t hunt to save his life, clumsy beyond all clumsiness. He had no other life skills outside of looking dashingly handsome. We loved him dearly and he loved my dad the most. Dad wanted to cut back on his cholesterol intake so he would give Pepper the yellow of his boiled egg every morning for six years. When dad came back from work, Pepper would go to him and complain about his problems. Then there was the post-dinner chin-scratching and cuddling that he would take only from dad and no one else. Sure, I was the one who rescued him and gave him a home, but he was clearly dad’s cat. We haven’t adopted a new cat since his death. No one in the family has recovered from the loss. He was part of the family and we can’t bear the thought of replacing him.”
+                </p>
+              </div>
+            </div>
+          </div>
+  </section>
+
+  
+  <footer id="footer" class="overflow-hidden padding-large" style="background-color: rgb(51, 50, 50) !important; padding-top: 20px !important; padding-left: 10px !important; font-weight: 300 !important;">
+    <br><br>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="row d-flex flex-wrap justify-content-between">
+          <div class="col-lg-3 col-sm-6 pb-3 pe-4">
+            <div class="footer-menu">
+              <h1>
+                <a href="#" class="logo" style="margin-top: 20px !important; color:  hsl(86, 45%, 54%) ; font-family: Cinzel, sans-serif !important; font-size: 40px !important;">Pawnics.</a>
+              </h1>
+              <p style="color:  whitesmoke ; font-family:  Poppins, sans-serif;">“Each year, millions of animals are euthanized at local shelters because of overpopulation. Almost half of the animals brought into these shelters are euthanized because suitable homes can’t be found for them. Animal rescue, a cause close to my heart, can lead to the safety of millions of these lost souls.”</p>
+            </div>
+            <div class="copyright"  style="color: hsl(86, 45%, 54%) !important; font-family: Poppins, sans-serif;">
+              <p >© Copyright 2024. Design by <a href="#" style="color: whitesmoke!important; font-family:  Poppins, sans-serif; padding-left: 0px !important;">jashkarn singh</a> 
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-sm-6 pb-3">
+            <div class="footer-menu text-uppercase">
+              <h5 class="widget-title pb-2" style="color: hsl(86, 45%, 54%) !important; font-family: Cinzel, sans-serif; font-size: 20px;">Quick Links</h5>
+              <ul class="menu-list list-unstyled text-uppercase">
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('index1') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Home</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('about') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif; ">About Us</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('index') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Adoptions</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('eventss') }}"style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Events</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('donate') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Donation</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-sm-6 pb-3" style="color: hsl(86, 45%, 54%) !important; font-family: Cinzel, sans-serif;">
+            <div class="footer-menu text-uppercase">
+              <h5 class="widget-title pb-2" style="font-size: 20px;">Social</h5>
+              <div class="social-links">
+                <ul class="list-unstyled" >
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Facebook</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Twitter</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Pinterest</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Instagram</a>
+                  </li>
+                  <li>
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Youtube</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="footer-menu contact-item">
+              <h5 class="widget-title text-uppercase pb-2" style="color:hsl(86, 45%, 54%) !important; font-family:Cinzel, sans-serif; ; font-size: 20px;">Contact Us</h5>
+              <p style="color:whitesmoke !important;">+91 9915326992</p>
+              <p><a href="mailto:" style="color:whitesmoke !important;">jashkaransaini10@gmail.com</a></p>
+              <p style="color: whitesmoke !important;">Chitkara University,punjab,india</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</html>

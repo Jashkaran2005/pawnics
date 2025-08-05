@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}
+        Pawnics.
+{% endblock %}
+
+{% block main %}
+
+<div class="jumbotron" >
+    <h1 class="display-4" style="font-family: 'Cinzel', sans-serif !important; font-weight: 400; font-size: 60px; ">Find your new <span style="color: hsl(86, 45%, 54%); font-family: 'Cinzel', sans-serif !important; font-weight: bold;">best friend</span> today</h1>
+    <p class="lead" style="font-family: 'Cinzel', sans-serif !important;">or help someone else find one</p>
+    <div class="container">
+       
+        <hr class="my-4">
+        <a class="btn btn-primary btn-lg" href="/learnn" role="button" style="background-color: hsl(86, 45%, 54%); color: #000; font-family: 'Cinzel', sans-serif !important; margin-left: 700px !important; margin-top: 100px; width: 200px; height: 50px;">Learn more</a>
+    </div>
+    <div class="image-container">
+        <img class="img-fluid" style="height: 400px;" src="{{ url_for('static', filename='img/black.jpg') }}" alt="Image description">
+    </div>
+</div>
+
+
+    {% if latest|length > 0 %}
+    <section id="new-pets" style="background-color: whitesmoke !important; ">
+        <div class="container" >
+            <h2 class="center" style="color: hsl(86, 45%, 54%); font-family: Cinzel, sans-serif !important; font-size: 40px; font-weight: bold; text-align: left !important;"><span style="color: black;">New pets available for </span>adoption</h2>
+            <div class="row row-cols-1 row-cols-md-5">
+
+                {% for pet in latest %}
+                <div class="col mb-3">
+                    <a href="/pets/{{pet[5]|lower}}s/{{pet[0]}}">
+                        <div class="card text-center h-100">
+                            <img src="/static/uploads/{{pet[0]}}/{{pet[10]}}" class="card-img-top">
+                            <div class="card-body">
+                                <h5 class="card-title">{{pet[2]}}</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+                <div class="col mb-3">
+                    <a href="/pets">
+                        <div class="card text-center h-100">
+                            <img src="/static/images/icon12..png" class="card-img-top">
+                            <div class="card-body" style="background-color: white ; font-family:  Poppins, sans-serif; border-radius:0px 0px 16px 16px;">
+                                <h5 class="card-title" style=" font-family:  Poppins, sans-serif; font-weight: 500;">View all pets</h5>
+                            </div>
+                        </div>
+                    </a>
+        </div>
+    </section>
+    {% endif %}
+
+    <section id="resources">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h2 class="center" style="margin-bottom:50px; font-family: 'Cinzel', sans-serif !important;">Dog breeds</h2>
+                    <h4 class="center" style="color: hsl(86, 45%, 54%); font-family: Cinzel, sans-serif !important; font-size: 40px; font-weight: bold; text-align: left !important;">{{random_dog.breeds[0].name}}</h4>
+                    <p class="center" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">{{random_dog.breeds[0].temperament}}</p>
+                    <div class="center">
+                        <img src="{{random_dog.url}}" class="img-fluid index-img">
+                    </div>
+                </div>
+                <div class="col">
+                    <h2 class="center" style="margin-bottom:50px; font-family: 'Cinzel', sans-serif !important;">Cat breeds</h2>
+                    <h4 class="center" style="color: hsl(86, 45%, 54%); font-family: Cinzel, sans-serif !important; font-size: 40px; font-weight: bold; text-align: left !important;">{{random_cat.breeds[0].name}}</h4>
+                    <p class="center" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">{{random_cat.breeds[0].temperament}}</p>
+                    <div class="center">
+                        <img src="{{random_cat.url}}" class="img-fluid index-img">
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "layout.html" %} 
+
+{% block title %} Pawnics. {% endblock %} 
+
+{% block main %}
+
+<div class="container pets">
+    <div class="row">
+        {% if pets|length > 0 %}
+        <div class="col-3">
+            <h5 style=" color: hsl(86, 45%, 54%); font-family: 'Cinzel', sans-serif !important; font-weight: bold; font-size: 30px; ">Filters</h5>
+            <form action="" method=get id="filter">
+                <strong style="font-family: 'Cinzel', sans-serif !important; font-weight: 700;">Breed</strong><br>
+                {% for breed in breeds %}
+                <div class="form-check" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                {% if breed[0] in filters %}
+                    <input name="breed{{ breed[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ breed[0]|replace(' ','') }}" checked>
+                {% else %}
+                    <input name="breed{{ breed[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ breed[0]|replace(' ','') }}">
+                {% endif %}
+                    <label class="form-check-label" for="{{ breed[0]|replace(' ','') }}">{{ breed[0] }}</label>
+                </div>
+                {% endfor %}
+                <strong style="font-family: 'Cinzel', sans-serif !important; font-weight: 700;">Age</strong><br>
+                {% for age in ages %}
+                <div class="form-check" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                {% if age[0] in filters %}
+                    <input name="age{{ age[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ age[0] }}" checked>
+                {% else %}
+                    <input name="age{{ age[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ age[0] }}">
+                {% endif %}
+                    <label class="form-check-label" for="{{ age[0] }}">{{ age[0] }}</label>
+                </div>
+                {% endfor %}
+
+                <strong style="font-family: 'Cinzel', sans-serif !important; font-weight: 700;">Gender</strong><br>
+                {% for gender in genders %}
+                <div class="form-check" style="font-family: 'Cinzel', sans-serif !important; font-weight: 5 00;">
+                {% if gender[0] in filters %}
+                    <input name="gender{{ gender[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ gender[0] }}" checked>
+                {% else %}
+                    <input name="gender{{ gender[0] }}" type="checkbox" onchange=submit() class="form-check-input" id="{{ gender[0] }}">
+                {% endif %}
+                    <label class="form-check-label" for="{{ gender[0] }}">{{ gender[0] }}</label>
+                </div>
+                {% endfor %}
+            </form>
+        </div>
+
+        <div class="col-9">
+
+            <div class="row row-cols-1 row-cols-md-4">
+
+                {% for pet in pets %}
+                <div class="col mb-3">
+                    <a href="/pets/{{pet[5]|lower}}s/{{pet[0]}}">
+                        <div class="card text-center h-100">
+                            <img src="/static/uploads/{{pet[0]}}/{{pet[9]}}" class="card-img-top">
+                            <div class="card-body">
+                                <h5 class="card-title">{{pet[2]}}</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            
+        </div>
+        {% else %}
+        <h4>Sadly there are no pets available for adoption right now. Please check again soon!</h4>
+        {% endif %}
+    </div>
+    
+</div>
+
+{% endblock %}

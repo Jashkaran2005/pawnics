@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  
+    <title>Pawnics.</title>
+  
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/icon12..png') }}" type="image/svg+xml">
+  
+    <!-- Custom CSS link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+    <!-- Google Font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/ionicons@5.0.0/dist/css/ionicons.min.css">
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 16 16">
+        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+      <symbol xmlns="http://www.w3.org/2000/svg" id="shopping-cart" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M5 7c-.55 0-1 .45-1 1s.45 1 1 1h2.219l2.625 10.5c.222.89 1.02 1.5 1.937 1.5H23.25c.902 0 1.668-.598 1.906-1.469L27.75 10H11l.5 2h13.656l-1.906 7H11.781L9.156 8.5A1.983 1.983 0 0 0 7.22 7zm17 14c-1.645 0-3 1.355-3 3s1.355 3 3 3s3-1.355 3-3s-1.355-3-3-3zm-9 0c-1.645 0-3 1.355-3 3s1.355 3 3 3s3-1.355 3-3s-1.355-3-3-3zm0 2c.563 0 1 .438 1 1c0 .563-.438 1-1 1c-.563 0-1-.438-1-1c0-.563.438-1 1-1zm9 0c.563 0 1 .438 1 1c0 .563-.438 1-1 1c-.563 0-1-.438-1-1c0-.563.438-1 1-1z" />
+      </symbol>
+    </svg>
+
+   
+    <header id="header" class="site-header text-black" style="background-color: whitesmoke !important;   ">
+      <nav id="header-nav" class="navbar navbar-expand-lg px-3 mb-3">
+
+            <div class="offcanvas-body" >
+              <ul id="navbar" class="navbar-nav text-uppercase justify-content-end align-items-center flex-grow-1 pe-3" style="margin-top: 0% !important; padding-top: 0px;">
+                <li>
+                  <a href="{{ url_for('index1') }}" class="navbar-link" style="font-family: Cinzel, sans-serif !important; font-size: 40px;  font-weight: 500; padding-left: 10px !important;">
+                    <span>Pawnics.</span>
+                  </a>
+                </li>
+                
+                <li class="nav-item dropdown" >
+                  <a href="{{ url_for('index1') }}" class="navbar-link" data-nav-link style="padding-left: 520px !important; font-size: 18px; font-weight: 350;"  >
+                    <span  >HOME</span>
+                  </a> 
+                </li>
+                <li class="nav-item">
+                  <a href="{{ url_for('about') }}" class="navbar-link" data-nav-link style="padding-left: 30px !important; font-size: 18px; white-space: nowrap !important;  font-family: Poppins, sans-serif; font-weight: 300 ; "  >
+                    <span  >ABOUT US</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown me-4">
+                  <a href="{{ url_for('index') }}" class="navbar-link" data-nav-link style="padding-left: 30px !important; font-family: Poppins, sans-serif; font-size: 18px; font-weight: 300; padding-right: 10px;"  >
+                    <span  >ADOPTIONS</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown me-4">
+                  <a href="{{ url_for('eventss') }}"  class="navbar-link" data-nav-link style=" font-size: 18px;  font-family: Poppins, sans-serif; font-weight: 300 ;"  >
+                    <span >EVENTS</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a href="{{ url_for('donate') }}" class="navbar-link" data-nav-link style="padding-right: 300px !important; font-size: 18px; white-space: nowrap !important;  font-family: Poppins, sans-serif; font-weight: 300 ;"  >
+                    <span  >DONATIONS</span>
+                  </a>
+                </li>
+                    
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>    
+    </header>
+
+
+<!-- 
+  - #EVENT
+-->
+
+<section class="section event" id="event" style="background-color: whitesmoke;">
+    <div class="container">
+      <p class="section-subtitle">
+        <img src="{{ url_for('static', filename='images/subtitle-img-green.png') }}" width="32" height="7" alt="Wavy line">
+        <span style="font-size: 40px; padding-top: 30px;">Event & Program</span>
+        <img src="{{ url_for('static', filename='images/subtitle-img-green.png') }}" width="32" height="7" alt="Wavy line">
+      </p>
+      <ul class="event-list">
+        <li>
+          <div class="event-card">
+            <time class="card-time" datetime="02-23">
+              <span class="month">Mar</span>
+              <span class="date">03</span>
+            </time>
+            <div class="wrapper" >
+              <div class="card-content">
+                <p class="card-subtitle" >Pet Adoption Fair</p>
+                <p class="card-text" style="color: black;">
+                  🐾 Explore Pet Adoption Fair! Join Our Furry Friends Adoption Event! 🌿<br><br>
+                  📆 Date: 03/03/2024<br>
+                  🕒 Time: 10 a.m.<br>
+                  📍 Location: Pet Haven, Adoption Center, Mumbai <br><br>
+                  
+                  Are you ready to welcome a new furry friend into your life? Join us for an exciting Pet Adoption Fair where you can discover the joy of adopting a pet!<br>
+                  <br>
+                  🐶 What to Expect:<br>
+                  
+                  Adoption Opportunities: Meet adorable pets looking for loving homes.<br>
+                  Pet Care Workshops: Gain valuable insights into pet care and responsible ownership.<br>
+                  Adoption Process: Learn about the adoption process and find the perfect match for you.<br>
+                  Fun Activities: Enjoy engaging activities for families and pets alike.<br><br>
+                  🐾 Why Adopt:<br>
+                  
+                  Companionship: Find a loyal companion who will bring joy and love to your home.<br>
+                  Responsible Pet Ownership: Understand the importance of responsible pet ownership.<br>
+                  Community of Pet Lovers: Connect with fellow pet enthusiasts and share experiences.<br><br>
+                  🎟️ Adoption Details:<br>
+                  
+                  Adoption Fee: Varies based on the type of pet<br>
+                  Application Deadline: 25 Feb, 2024<br>
+                  Limited Adoptions: Secure your spot to give a forever home to a furry friend!<br><br>
+                  📞 Contact Us:<br>
+                  For inquiries and adoption, contact us at [petopia@gmail.com] or call [9915326992].<br><br>
+                  
+                  🌱 Join us in the journey to provide loving homes for pets in need! Together, let's make a difference in the lives of our furry friends! 🌏
+                  
+                </p>
+              </div>
+              <div class="image-container">
+                <img style="width: 425px; height: 325px; float: left;" src="{{ url_for('static', filename='images/14.jpeg') }}" alt="Image 1 Description">
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <footer id="footer" class="overflow-hidden padding-large" style="background-color: rgb(51, 50, 50) !important; padding-top: 20px !important; padding-left: 10px !important; font-weight: 300 !important;">
+    <br><br>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="row d-flex flex-wrap justify-content-between">
+          <div class="col-lg-3 col-sm-6 pb-3 pe-4">
+            <div class="footer-menu">
+              <h1>
+                <a href="#" class="logo" style="margin-top: 20px !important; color:  hsl(86, 45%, 54%) ; font-family: Cinzel, sans-serif !important; font-size: 40px !important;">Pawnics.</a>
+              </h1>
+              <p style="color:  whitesmoke ; font-family:  Poppins, sans-serif;">“Each year, millions of animals are euthanized at local shelters because of overpopulation. Almost half of the animals brought into these shelters are euthanized because suitable homes can’t be found for them. Animal rescue, a cause close to my heart, can lead to the safety of millions of these lost souls.”</p>
+            </div>
+            <div class="copyright"  style="color: hsl(86, 45%, 54%) !important; font-family: Poppins, sans-serif;">
+              <p >© Copyright 2024. Design by <a href="#" style="color: whitesmoke!important; font-family:  Poppins, sans-serif; padding-left: 0px !important;">jashkarn singh</a> 
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-sm-6 pb-3">
+            <div class="footer-menu text-uppercase">
+              <h5 class="widget-title pb-2" style="color: hsl(86, 45%, 54%) !important; font-family: Cinzel, sans-serif; font-size: 20px;">Quick Links</h5>
+              <ul class="menu-list list-unstyled text-uppercase">
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('index1') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Home</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('about') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif; ">About Us</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('index') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Adoptions</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('eventss') }}"style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Events</a>
+                </li>
+                <li class="menu-item pb-2">
+                  <a href="{{ url_for('donate') }}" style="color: whitesmoke!important; font-family:  Poppins, sans-serif;">Donation</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-sm-6 pb-3" style="color: hsl(86, 45%, 54%) !important; font-family: Cinzel, sans-serif;">
+            <div class="footer-menu text-uppercase">
+              <h5 class="widget-title pb-2" style="font-size: 20px;">Social</h5>
+              <div class="social-links">
+                <ul class="list-unstyled" >
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Facebook</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Twitter</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Pinterest</a>
+                  </li>
+                  <li class="pb-2">
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Instagram</a>
+                  </li>
+                  <li>
+                    <a href="#" style="color: whitesmoke !important;font-family:  Poppins, sans-serif;">Youtube</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="footer-menu contact-item">
+              <h5 class="widget-title text-uppercase pb-2" style="color:hsl(86, 45%, 54%) !important; font-family:Cinzel, sans-serif; ; font-size: 20px;">Contact Us</h5>
+              <p style="color:whitesmoke !important;">+91 9915326992</p>
+              <p><a href="mailto:" style="color:whitesmoke !important;">jashkaransaini10@gmail.com</a></p>
+              <p style="color: whitesmoke !important;">Chitkara University,punjab,india</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</html>

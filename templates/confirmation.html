@@ -1,0 +1,17 @@
+{% extends "layout.html" %} 
+
+{% block title %} Pawnics.  {% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" type="text/css" href="/static/css/login.css">
+{% endblock %}
+
+{% block main %}
+<div class="container text-center login" style="margin-top: 200px;">
+    <h4 style="font-family: 'Cinzel', sans-serif !important; font-weight: 500; font-size: 25px;">Are you sure you want to remove {{ pet[2] }} from adoption?</h4>
+    <form class="form-signin" action="/remove/{{ pet[0] }}" method="POST">
+        <button class="btn btn-lg btn-primary btn-block" type="submit" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500; font-size: 18px;">I'm sure</button>
+        <a href="/account/pets" class="btn btn-lg btn-info btn-block" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500; font-size: 18px;">No, go back</a>
+    </form>
+</div>
+{% endblock %}

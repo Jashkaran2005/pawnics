@@ -1,0 +1,45 @@
+{% extends "layout.html" %} 
+
+{% block title %} Pawnics. {% endblock %} 
+
+{% block main %}
+
+<div class="container account">
+    <h4 style=" color: hsl(86, 45%, 54%); font-family: 'Cinzel', sans-serif !important; font-weight: 700 !important; font-size: 25px;">Pet name: <a href="">{{messages[0][12]}}</a></h4>
+    {% for message in messages %}
+    {% if message[1] == user_id %}
+    <div class="media right talkbubble talkbubble-right">
+    {% else %}
+    <div class="media talkbubble talkbubble-left">
+    {% endif %}
+        <div class="media-body">
+            {% if message[1] == user_id %}
+            <h6 class="mt-0">You</h6>
+            {% elif message[6] == 'Yes' %}
+            <h6 class="mt-0"><a href="/members/{{ message[1] }}">{{ message[9] }}</a></h6>
+            {% else %}
+            <h6 class="mt-0"><a href="/members/{{ message[1] }}">{{ message[7] }} {{ message[8] }}</a></h6>
+            {% endif %}
+            <p>{{ message[3] }}</p>
+            <small>{{ message[4][:19] }}</small>
+        </div>
+    </div>
+    {% endfor %}
+        
+    {% if messages[0][10] == user_id %}
+    <form action="/contact/{{ messages[0][11] }}" method="POST">
+    {% else %}
+    <form action="/contact/{{ messages[0][10] }}" method="POST">
+    {% endif %}
+        <div class="form-group" style="font-family: 'Cinzel', sans-serif !important; font-weight: 500; font-size: 18px;">
+            <label for="message">Enter your reply: (<span id="characters">255</span> character<span id="plural">s</span>)</label>
+            <textarea name="message" class="form-control" id="message" rows="3" maxlength="255"></textarea>
+        </div>
+        <input name="receiver" type="text" value="{% if user_id == messages[0][10] %}{{ messages[0][11] }}{% else %}{{ messages[0][10] }}{% endif %}" hidden>
+        <input name="sender" type="text" value="{{ user_id }}" hidden>
+        <input name="subject" type="text" value="{{ messages[0][12] }}" hidden>
+        <button type="submit" class="btn btn-primary mb-2" style=" background-color: hsl(86, 45%, 54%); color: black; font-family: 'Cinzel', sans-serif !important; font-weight: 500; font-size: 18px;">Submit</button>
+    </form>
+</div>
+
+{% endblock %}

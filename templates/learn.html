@@ -1,0 +1,52 @@
+{% extends "layout.html" %} 
+
+{% block title %} Pawnics. {% endblock %} 
+
+{% block main %}
+<section id="new-pers" style="background-color: whitesmoke; margin-top: 170px;">
+    <div class="container">
+        <h3 style=" color: hsl(86, 45%, 54%); font-family: 'Cinzel', sans-serif !important; font-weight: bold; font-size: 60px; ">How Adopt Me works</h3><br>
+        <h5 style="font-family: 'Cinzel', sans-serif !important; font-weight: 700;">If you are looking to adopt a pet</h5>
+        <ul>
+            <li>
+                <p style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                    You can start looking at all the <a href="/pets/dogs" style=" color: hsl(86, 45%, 54%); font-size: 18px;">dogs</a> and <a href="/pets/cats" style=" color: hsl(86, 45%, 54%); font-size: 18px;">cats</a> available for adoption right now.
+                </p>
+            </li>
+
+            <li>
+                <p style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                    If you wish to contact the people currently taking care of a pet you will need to <a href="/register" style=" color: hsl(86, 45%, 54%); font-size: 18px;">create an account</a>.<br>
+                    If the people taking care of that pet is a registered shelter, their email will be visible.
+            </p>
+            </li>
+
+            <li>
+                <p style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                    After you contact them you will be able to see your <a href="/messages" style=" color: hsl(86, 45%, 54%); font-size: 18px;">messages</a> using the link at the top of the page.
+                </p>
+            </li>
+        </ul>
+        <br>
+        
+        <h5 style="font-family: 'Cinzel', sans-serif !important; font-weight: 700;">If you are looking to put a pet up for adoption</h5>
+        <ul>
+            <li>
+                <p style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                    First you must <a href="/register" style=" color: hsl(86, 45%, 54%); font-size: 18px;">create an account</a>. You can create an account for your shelter or for yourself as a person. If you choose to create an account for a shelter then your email address will be public.
+            </p>
+            </li>
+
+            <li>
+                <p style="font-family: 'Cinzel', sans-serif !important; font-weight: 500;">
+                    After you create your account, go to your <a href="/account" style=" color: hsl(86, 45%, 54%); font-size: 18px;">account page</a>, where you will be able to edit your details and find the <a href="/account/pets" style=" color: hsl(86, 45%, 54%); font-size: 18px;">link</a> to see what pets you have put up for adoption and the <a href="/add_pet" style=" color: hsl(86, 45%, 54%); font-size: 18px;">link</a> to put a new pet up for adoption.
+                </p>
+            </li>
+
+
+        </ul>
+    </div>
+</section>
+
+
+{% endblock %}
